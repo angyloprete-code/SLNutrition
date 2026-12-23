@@ -626,13 +626,27 @@
 "use strict";
 
 /* ---------- Storage helpers ---------- */
-const LS_SETTINGS = 'mf_settings_v1';
-const LS_FOODS = 'mf_foods_v1';
-const LS_MEALSEL = 'mf_mealsel_v1';
-const LS_BANNER = 'mf_bannerdismissed_v1';
-const LS_LASTDATE = 'mf_lastdate_v1';
-const LS_RECIPES = 'mf_recipes_v1';
-const LS_PLAN = 'mf_plan_v1';
+const LS_SETTINGS = 'sln_settings_v1';
+const LS_FOODS = 'sln_foods_v1';
+const LS_MEALSEL = 'sln_mealsel_v1';
+const LS_BANNER = 'sln_bannerdismissed_v1';
+const LS_LASTDATE = 'sln_lastdate_v1';
+const LS_RECIPES = 'sln_recipes_v1';
+const LS_PLAN = 'sln_plan_v1';
+
+/* Dati separati da Macro Fit (chiavi mf_). Solo alla prima apertura copia quelli gia' presenti
+   nel browser; da li' in poi le due app non si influenzano piu'. */
+const LS_MIGRATED = 'sln_migrated_v1';
+(function copyOldDataOnce(){
+  try{
+    if(localStorage.getItem(LS_MIGRATED)) return;
+    [LS_SETTINGS, LS_FOODS, LS_MEALSEL, LS_BANNER, LS_LASTDATE, LS_RECIPES, LS_PLAN].forEach(key=>{
+      const old = localStorage.getItem(key.replace(/^sln_/, 'mf_'));
+      if(old!==null && localStorage.getItem(key)===null) localStorage.setItem(key, old);
+    });
+    localStorage.setItem(LS_MIGRATED, '1');
+  }catch(e){}
+})();
 
 function defaultSettings(){
   return {
